@@ -35,7 +35,7 @@ class TestBrowser(HttpCase):
         website = website.search([], limit=1)
         website.write(
             {
-                "whatsapp_number": "5215512345678",
+                "whatsapp_number": "525512345678",
                 "whatsapp_text": "Hello",
                 "whatsapp_track_url": False,
             }
@@ -48,7 +48,7 @@ class TestBrowser(HttpCase):
                 const a = document.querySelector("a#whatsapp_icon");
                 if (a) {
                     clearInterval(poll);
-                    if (a.getAttribute("href") !== "https://wa.me/5215512345678/?text=Hello") {
+                    if (a.getAttribute("href") !== "https://wa.me/525512345678/?text=Hello") {
                         console.error("unexpected href " + a.getAttribute("href"));
                     } else if (!a.querySelector("i.fa-whatsapp")) {
                         console.error("icon missing");

@@ -87,3 +87,17 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:website_whatsapp.res_config_settings_view_form
 msgid "You must add the mobile number with the country prefix"
 msgstr ""
+
+#. module: website_whatsapp
+#: model_terms:ir.ui.view,arch_db:website_whatsapp.layout
+msgid "Sent from:"
+msgstr ""
+
+#. module: website_whatsapp
+#. odoo-python
+#: code:addons/website_whatsapp/models/website.py:0
+msgid ""
+"The WhatsApp number %(number)s is not a valid international number. Enter "
+"digits only, starting with the country prefix (no +, spaces or leading "
+"zeros)."
+msgstr ""

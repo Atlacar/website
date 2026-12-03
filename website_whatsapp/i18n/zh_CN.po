@@ -87,3 +87,17 @@ msgstr "WhatsApp 号码"
 #: model_terms:ir.ui.view,arch_db:website_whatsapp.res_config_settings_view_form
 msgid "You must add the mobile number with the country prefix"
 msgstr "必须填写带国家/地区区号的手机号码"
+
+#. module: website_whatsapp
+#: model_terms:ir.ui.view,arch_db:website_whatsapp.layout
+msgid "Sent from:"
+msgstr "发送自："
+
+#. module: website_whatsapp
+#. odoo-python
+#: code:addons/website_whatsapp/models/website.py:0
+msgid ""
+"The WhatsApp number %(number)s is not a valid international number. Enter "
+"digits only, starting with the country prefix (no +, spaces or leading "
+"zeros)."
+msgstr "WhatsApp 号码 %(number)s 不是有效的国际号码。请只输入数字，并以国家区号开头（不要 +、空格或开头的 0）。"

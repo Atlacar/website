@@ -17,6 +17,13 @@ class ResConfigSettings(models.TransientModel):
             if not record.whatsapp_enabled:
                 record.website_id.update({"whatsapp_number": False})
 
+    @api.onchange("whatsapp_number")
+    def _onchange_whatsapp_number(self):
+        for record in self:
+            record.whatsapp_number = self.env["website"]._normalize_whatsapp_number(
+                record.whatsapp_number
+            )
+
     whatsapp_number = fields.Char(
         related="website_id.whatsapp_number",
         readonly=False,
