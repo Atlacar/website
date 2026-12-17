@@ -84,3 +84,17 @@ msgstr "Debes añadir el número de móvil con el prefijo del país"
 #~ msgstr ""
 #~ "<span class=\"fa fa-lg fa-globe\" title=\"Values set here are website-"
 #~ "specific.\" groups=\"website.group_multi_website\"/>"
+
+#. module: website_whatsapp
+#: model_terms:ir.ui.view,arch_db:website_whatsapp.layout
+msgid "Sent from:"
+msgstr "Enviado desde:"
+
+#. module: website_whatsapp
+#. odoo-python
+#: code:addons/website_whatsapp/models/website.py:0
+msgid ""
+"The WhatsApp number %(number)s is not a valid international number. Enter "
+"digits only, starting with the country prefix (no +, spaces or leading "
+"zeros)."
+msgstr "El número de WhatsApp %(number)s no es un número internacional válido. Escriba solo dígitos, empezando por el prefijo del país (sin +, espacios ni ceros iniciales)."

@@ -1,6 +1,7 @@
 # Copyright 2025 Studio73 - Eugenio Micó <eugenio@studio73.es>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+from odoo.exceptions import ValidationError
 from odoo.tests import tagged
 
 from odoo.addons.base.tests.common import BaseCommon
@@ -28,7 +29,7 @@ class TestResConfigSettings(BaseCommon):
         config = self._as_admin(self.config)
         website = self._as_admin(self.website)
         self.assertFalse(config.whatsapp_enabled)
-        website.update({"whatsapp_number": "123456789"})
+        website.update({"whatsapp_number": "34600111222"})
         config.invalidate_recordset()
         self.assertTrue(config.whatsapp_enabled)
         website.update({"whatsapp_number": False})
@@ -42,3 +43,16 @@ class TestResConfigSettings(BaseCommon):
         config.invalidate_recordset()
         config.whatsapp_enabled = False
         self.assertFalse(website.whatsapp_number)
+
+    def test_whatsapp_number_validation(self):
+        website = self._as_admin(self.website)
+        # 10 digits = Mexican number without its country prefix (read as +55)
+        for number in ("5591894457", "+52 55 9189 4457", "1234567890123456"):
+            with self.assertRaises(ValidationError):
+                website.whatsapp_number = number
+        website.whatsapp_number = "525591894457"
+
+    def test_onchange_normalizes_number(self):
+        config = self.config.new({"whatsapp_number": "+52 (55) 9189-4457"})
+        config._onchange_whatsapp_number()
+        self.assertEqual(config.whatsapp_number, "525591894457")
